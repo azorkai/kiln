@@ -1,0 +1,5 @@
+target/
+/docs/screens/*.diff.png
+/docs/screens/*.new.png
+/docs/screens/*.old.png
+*.log
