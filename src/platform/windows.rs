@@ -457,8 +457,10 @@ fn disk_devices() -> Vec<DiskDevice> {
             ) != 0
             {
                 let w: Vec<u16> = name
-                    .chunks_exact(2)
-                    .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                    .as_chunks::<2>()
+                    .0
+                    .iter()
+                    .map(|c| u16::from_le_bytes(*c))
                     .collect();
                 let s = from_wide(&w);
                 (!s.is_empty()).then_some(s)
