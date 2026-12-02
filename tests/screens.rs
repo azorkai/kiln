@@ -276,11 +276,14 @@ fn writing_screen() {
             bytes_per_sec: 38_400_000.0,
             eta_secs: Some(61.0),
         },
+        // 3.87 GB at 38.4 MB/s: the write has been running for about 1 min 41 s.
+        Duration::from_secs(101),
     );
     *h.state_mut() = Some(app);
     h.run_steps(3);
     assert_eq!(h.state().as_ref().unwrap().screen_name(), "flashing");
     assert!(has(&h, "62.4 %"));
+    assert!(has(&h, "1 min 41 s"));
     render(&mut h, "writing.png");
 }
 

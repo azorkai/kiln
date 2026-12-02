@@ -276,14 +276,25 @@ impl App {
         self.dialog = Dialog::ConfirmShowAll;
     }
 
-    pub fn show_progress(&mut self, image_name: &str, drive: Drive, progress: Progress) {
+    /// Shows the write screen in a given state without a running job (tests, screenshots).
+    /// `elapsed` is how long the write is pretended to have been running.
+    pub fn show_progress(
+        &mut self,
+        image_name: &str,
+        drive: Drive,
+        progress: Progress,
+        elapsed: Duration,
+    ) {
+        let started = Instant::now()
+            .checked_sub(elapsed)
+            .unwrap_or_else(Instant::now);
         self.screen = Screen::Flashing(Box::new(FlashState {
             job: None,
             image_name: image_name.to_string(),
             drive,
             progress: Some(progress),
             status: String::new(),
-            started: Instant::now(),
+            started,
             cancel_requested: false,
             confirm_cancel: false,
         }));
