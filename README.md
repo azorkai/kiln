@@ -1,7 +1,10 @@
+<p align="center">
+  <img src="docs/art/banner.png" width="800" alt="kiln, a tiny native USB and SD card image writer in Rust: the three-step window to pick an image, a drive and flash, in a dark window over a blurred copy of itself">
+</p>
+
 <h1 align="center">kiln: a tiny native USB and SD card image writer</h1>
 
 <p align="center">
-  <img src="assets/icon.png" alt="kiln icon" width="96"><br>
   Flash .iso and .img files to USB drives and SD cards, safely, with verification.<br>
   One small native binary. No Electron, no browser engine, no installer.
 </p>

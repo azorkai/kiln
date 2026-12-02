@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- README banner, 800x400 drawn at 2x. The backdrop is the app's own screenshot, enlarged and blurred. Regenerate: node docs/art/render.mjs -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --text: #F1F2F4; --muted: #BCC1CA; --faint: #8F95A1; --accent: #FF7A33; --ground: #121212; }
+  html { background: none; }
+  html, body { margin: 0; width: 800px; height: 400px; overflow: hidden; }
+  body { position: relative; font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--text); background: var(--ground); clip-path: inset(0 round 14px); }
+  /* The backdrop is the app's own screen, enlarged and softly blurred. */
+  .photo { position: absolute; inset: -24px; overflow: hidden; filter: blur(10px) saturate(1.05); }
+  .photo img { position: absolute; left: 0.0px; top: -133.8px; width: 1303.8px; height: 800.3px; max-width: none; }
+  .veil { position: absolute; inset: 0; background: rgba(8,9,11,0.2); }
+  .scrim { position: absolute; inset: 0;
+           background: linear-gradient(90deg, rgba(13,14,18,0.80) 0%, rgba(13,14,18,0.55) 36%, rgba(13,14,18,0) 66%); }
+  .copy { position: absolute; left: 52px; top: 0; bottom: 0; width: 240px;
+          display: flex; flex-direction: column; justify-content: center; }
+  h1 { margin: 0; font-size: 104.0px; line-height: .9; font-weight: 600; letter-spacing: -.045em; position: relative; align-self: flex-start; }
+  .mark { position: absolute; left: calc(100% + 7px); top: -5px; width: 26px; height: 26px; border-radius: 6px; }
+  .tag { margin: 20px 0 0; font-size: 18px; line-height: 1.35; font-weight: 400; color: var(--muted); letter-spacing: -.01em; }
+  .tag b { color: var(--text); font-weight: 600; }
+  .meta { margin: 22px 0 0; font-size: 11.5px; font-weight: 500; color: var(--faint); letter-spacing: .01em; }
+  .meta i { font-style: normal; color: var(--accent); }
+  .window { position: absolute; left: 298px; top: 56px; width: 470px; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0,0,0,.60), 0 6px 18px rgba(0,0,0,.40); }
+  .window img { display: block; width: 100%; }
+  .window::after { content: ""; position: absolute; inset: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+</style>
+</head>
+<body>
+  <div class="photo"><img src="../screens/select.png" alt=""></div>
+  <div class="veil"></div>
+  <div class="scrim"></div>
+  <div class="copy">
+    <h1>kiln<img class="mark" src="../../assets/icon.png" alt=""></h1>
+    <p class="tag"><b>Flash USB drives.</b><br>Tiny, native,<br>verified byte by byte.</p>
+    <p class="meta">Rust <i>&middot;</i> egui <i>&middot;</i> no Electron</p>
+  </div>
+  <div class="window"><img src="../screens/select.png" alt=""></div>
+</body>
+</html>
